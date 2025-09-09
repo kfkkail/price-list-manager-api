@@ -13,6 +13,14 @@ jest.mock('../controllers/priceListController', () => ({
   }
 }));
 
+// Mock the authentication middleware
+jest.mock('../middleware/auth', () => ({
+  authenticateToken: jest.fn((req, _res, next) => {
+    req.user = { id: 1, email: 'test@example.com', created_at: new Date(), updated_at: new Date() };
+    next();
+  }),
+}));
+
 describe('Price List Routes', () => {
   let app: express.Application;
 

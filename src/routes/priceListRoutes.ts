@@ -1,7 +1,11 @@
 import { Router } from 'express';
 import { priceListController } from '../controllers/priceListController';
+import { authenticateToken } from '../middleware/auth';
 
 const router = Router();
+
+// All price list routes require authentication
+router.use(authenticateToken);
 
 // GET /api/price-lists - Get all price lists
 router.get('/', priceListController.getAllPriceLists);
