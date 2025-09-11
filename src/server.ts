@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import dotenv from 'dotenv';
 import priceListRoutes from './routes/priceListRoutes';
+import authRoutes from './routes/authRoutes';
 
 // Load environment variables
 dotenv.config();
@@ -34,6 +35,7 @@ app.get('/health', (_req: Request, res: Response) => {
 
 // API routes
 app.use('/api/price-lists', priceListRoutes);
+app.use('/api/auth', authRoutes);
 
 // 404 handler
 app.use('*', (req: Request, res: Response) => {
